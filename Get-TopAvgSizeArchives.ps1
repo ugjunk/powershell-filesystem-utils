@@ -5,9 +5,9 @@
     the ten archives with the largest average un‑compressed file size.
 
 .DESCRIPTION
-    1️⃣ Locate every archive file (including the first part of multi‑part archives).  
-    2️⃣ Treat a multi‑part series (e.g. *.7z.001, *.7z.002*) as a single logical archive.  
-    3️⃣ For each archive:
+    1️ Locate every archive file (including the first part of multi‑part archives).  
+    2️ Treat a multi‑part series (e.g. *.7z.001, *.7z.002*) as a single logical archive.  
+    3️ For each archive:
         • Show progress “x/y files checked”.
         • Skip the archive early if its **compressed** size cannot beat the current
           10th‑place average (optimisation).
@@ -15,8 +15,8 @@
         • If 7‑Zip reports an error (corrupt, password‑protected, missing part …) skip it.
         • Compute total un‑compressed size, file count, average size, and total
           compressed size (sum of all parts).
-    4️⃣ Keep a sorted **array** of the best ten candidates.  
-    5️⃣ Output a table with relative archive path, number of files, average size (GB),
+    4️ Keep a sorted **array** of the best ten candidates.  
+    5️ Output a table with relative archive path, number of files, average size (GB),
        and total archived size (GB).
 
 .NOTES
@@ -51,7 +51,7 @@ function Get-RelativePath {
 }
 
 # ------------------------------------------------------------
-# 1️⃣ Find every file that looks like an archive (including split parts)
+# 1️ Find every file that looks like an archive (including split parts)
 # ------------------------------------------------------------
 $allFiles = Get-ChildItem -Path . -File -Recurse -Force -ErrorAction SilentlyContinue |
             Where-Object {
@@ -59,7 +59,7 @@ $allFiles = Get-ChildItem -Path . -File -Recurse -Force -ErrorAction SilentlyCon
             }
 
 # ------------------------------------------------------------
-# 2️⃣ Group split‑volume archives so they are treated as ONE archive
+# 2️ Group split‑volume archives so they are treated as ONE archive
 # ------------------------------------------------------------
 $archiveGroups = @{}
 foreach ($f in $allFiles) {
@@ -91,12 +91,12 @@ $totalArchives = $archiveList.Count
 Write-Host "`nFound $totalArchives archive file(s) to examine.`n"
 
 # ------------------------------------------------------------
-# 3️⃣ Initialise the Top‑10 container (always an **array**)
+# 3️ Initialise the Top‑10 container (always an **array**)
 # ------------------------------------------------------------
 $script:top10 = @()   # empty array – never $null or a single PSObject
 
 # ------------------------------------------------------------
-# 4️⃣ Process each archive, showing progress
+# 4️ Process each archive, showing progress
 # ------------------------------------------------------------
 $processed = 0
 foreach ($archive in $archiveList) {
@@ -175,7 +175,7 @@ foreach ($archive in $archiveList) {
 }
 
 # ------------------------------------------------------------
-# 5️⃣ Final output
+# 5️ Final output
 # ------------------------------------------------------------
 if ($script:top10.Count -eq 0) {
     Write-Warning "No usable archives were found."
